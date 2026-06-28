@@ -1,0 +1,23 @@
+{
+  "skill_name": "api-notes-to-html",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Convert these API notes to an HTML doc:\n\nNeed documentation for the new employee onboarding API.\n\nWe have a POST endpoint called /employees.\n\nPurpose is to create a new employee record in the HR system.\n\nUsers will authenticate using a bearer token.\n\nThe request should include first name, last name and email. Department is optional.\n\nA successful request returns status code 201 and the created employee object.\n\nPossible failures:\n- 400 if the request is invalid\n- 401 if authentication fails\n- 409 if the employee already exists\n- 500 for server errors\n\nOne important thing: email addresses must be unique.",
+      "expected_output": "An HTML5 document with proper semantic structure including title, endpoint, description, authentication, request parameters (with required/optional distinction), success response, and error responses in a well-formatted table or list.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I have some rough API notes that need to be formatted as HTML documentation:\n\nGET /users/{id}\n\nRetrieve a single user by their ID.\n\nNo special authentication needed - it's public.\n\nYou need to pass the user ID in the URL path.\n\nReturns 200 with the user object if found.\n\nIf the user doesn't exist, returns 404.",
+      "expected_output": "An HTML5 document with proper semantic structure showing the endpoint, authentication (public), required path parameter (id), success response (200), and error responses (404). The HTML should be well-structured and ready for publication.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Convert these informal developer notes to HTML API documentation:\n\nWe just built a webhook endpoint for order notifications.\n\nPOST /webhooks/orders\n\nThis is where external systems can listen for order events.\n\nAuthentication is via API key in the X-API-Key header.\n\nThe webhook will send us:\n- order_id (required, integer)\n- order_status (required, must be 'pending', 'confirmed', or 'shipped')\n- customer_email (required, string)\n- items (required, array of item objects)\n- notes (optional, text)\n\nSuccessful delivery means we get a 200 OK response.\n\nCommon errors:\n- 400 if the order_id is missing or invalid format\n- 401 if API key is invalid or missing\n- 422 if the status value is not valid\n- 500 if there's an internal error\n\nWe retry failed deliveries up to 3 times with exponential backoff.",
+      "expected_output": "An HTML5 document that captures all the webhook details including endpoint, authentication method, required and optional request parameters, success response, error responses, and the retry behavior. The structure should be semantic HTML5 with proper heading hierarchy and formatted parameter tables.",
+      "files": []
+    }
+  ]
+}

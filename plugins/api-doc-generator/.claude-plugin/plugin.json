@@ -1,0 +1,15 @@
+{
+  "name": "api-doc-generator",
+  "display_name": "API Notes to HTML Generator",
+  "version": "1.0.0",
+  "description": "Converts raw developer API notes into HTML documentation.",
+  "commands": [
+    "generate-api-html"
+  ],
+  "agents": [
+    "api-doc-writer"
+  ],
+  "skills": [
+    "api-notes-to-html"
+  ]
+}

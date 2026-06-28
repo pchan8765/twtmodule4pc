@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Onboarding API Documentation</title>
+</head>
+<body>
+    <h1>Employee Onboarding API</h1>
+
+    <h2>Overview</h2>
+    <p>Creates a new employee record in the HR system.</p>
+
+    <h2>Endpoint</h2>
+    <p><code>POST /employees</code></p>
+
+    <h2>Authentication</h2>
+    <p>Bearer token authentication is required.</p>
+
+    <h2>Request Parameters</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>first name</td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>Employee's first name</td>
+            </tr>
+            <tr>
+                <td>last name</td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>Employee's last name</td>
+            </tr>
+            <tr>
+                <td>email</td>
+                <td>string</td>
+                <td>Yes</td>
+                <td>Employee's email address. Must be unique.</td>
+            </tr>
+            <tr>
+                <td>department</td>
+                <td>string</td>
+                <td>No</td>
+                <td>Employee's department</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Successful Response</h2>
+    <p><strong>Status Code:</strong> 201 Created</p>
+    <p>Returns the created employee object.</p>
+
+    <h2>Error Responses</h2>
+    <dl>
+        <dt>400 Bad Request</dt>
+        <dd>The request is invalid.</dd>
+
+        <dt>401 Unauthorized</dt>
+        <dd>Authentication failed.</dd>
+
+        <dt>409 Conflict</dt>
+        <dd>The employee already exists.</dd>
+
+        <dt>500 Internal Server Error</dt>
+        <dd>Server error occurred.</dd>
+    </dl>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Onboarding API Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .api-subtitle {
+            font-size: 1.1em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #0066cc;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0066cc;
+            padding-left: 15px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #333;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .endpoint-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .method {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .description {
+            color: #555;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .section-content {
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f4ff;
+            font-weight: 600;
+            color: #0066cc;
+        }
+
+        tr:nth-child(even) {
+            background: #fafbfc;
+        }
+
+        .required {
+            color: #d32f2f;
+            font-weight: 600;
+        }
+
+        .optional {
+            color: #7cb342;
+            font-weight: 600;
+        }
+
+        .status-code {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            margin: 8px 0;
+        }
+
+        .status-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #66bb6a;
+        }
+
+        .status-error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef5350;
+        }
+
+        .status-server {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ffb74d;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d32f2f;
+        }
+
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note strong {
+            color: #1976d2;
+        }
+
+        .important {
+            background: #fff3e0;
+            border-left: 4px solid #f57c00;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .important strong {
+            color: #f57c00;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .auth-section {
+            background: #f0f4ff;
+            border: 1px solid #bbdefb;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Employee Onboarding API</h1>
+            <p class="api-subtitle">HR System Integration Documentation</p>
+        </header>
+
+        <main>
+            <section>
+                <h2>Overview</h2>
+                <p class="description">
+                    The Employee Onboarding API enables you to create new employee records in the HR system. This endpoint is designed to support streamlined employee onboarding workflows with secure authentication and comprehensive validation.
+                </p>
+            </section>
+
+            <section>
+                <h2>Authentication</h2>
+                <div class="auth-section">
+                    <h3>Bearer Token</h3>
+                    <p>All requests to this API must include a valid bearer token for authentication.</p>
+                    <p><strong>Header:</strong> <code>Authorization: Bearer {token}</code></p>
+                    <p class="description">
+                        Replace <code>{token}</code> with your valid authentication token. Requests without a valid token will receive a <code>401 Unauthorized</code> response.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>API Endpoint</h2>
+                <div class="endpoint-card">
+                    <div>
+                        <span class="method">POST</span>
+                        <span class="endpoint-path">/employees</span>
+                    </div>
+                    <p class="description" style="margin-top: 15px;">
+                        Creates a new employee record in the HR system.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Request</h2>
+
+                <h3>Request Headers</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Header</th>
+                            <th>Value</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Authorization</td>
+                            <td>Bearer {token}</td>
+                            <td>Required authentication token</td>
+                        </tr>
+                        <tr>
+                            <td>Content-Type</td>
+                            <td>application/json</td>
+                            <td>Request body format</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Request Body Parameters</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>firstName</code></td>
+                            <td>string</td>
+                            <td><span class="required">Required</span></td>
+                            <td>Employee's first name</td>
+                        </tr>
+                        <tr>
+                            <td><code>lastName</code></td>
+                            <td>string</td>
+                            <td><span class="required">Required</span></td>
+                            <td>Employee's last name</td>
+                        </tr>
+                        <tr>
+                            <td><code>email</code></td>
+                            <td>string</td>
+                            <td><span class="required">Required</span></td>
+                            <td>Employee's email address. Must be unique in the system.</td>
+                        </tr>
+                        <tr>
+                            <td><code>department</code></td>
+                            <td>string</td>
+                            <td><span class="optional">Optional</span></td>
+                            <td>Employee's department assignment</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Example Request</h3>
+                <div class="code-block">
+POST /employees HTTP/1.1
+Host: api.example.com
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "department": "Engineering"
+}
+                </div>
+            </section>
+
+            <section>
+                <h2>Response</h2>
+
+                <h3>Success Response</h3>
+                <div class="status-code status-success">201 Created</div>
+                <p class="description">
+                    Returns the created employee object with all provided information and a system-generated ID.
+                </p>
+
+                <div class="code-block">
+{
+  "id": "emp_12345",
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "department": "Engineering",
+  "createdAt": "2024-01-15T10:30:00Z",
+  "status": "active"
+}
+                </div>
+            </section>
+
+            <section>
+                <h2>Error Responses</h2>
+
+                <h3>400 Bad Request</h3>
+                <div class="status-code status-error">400</div>
+                <p class="description">
+                    The request contains invalid data. Common causes:
+                </p>
+                <ul>
+                    <li>Missing required fields (firstName, lastName, or email)</li>
+                    <li>Invalid email format</li>
+                    <li>Field values exceeding maximum length</li>
+                </ul>
+
+                <h3>401 Unauthorized</h3>
+                <div class="status-code status-error">401</div>
+                <p class="description">
+                    Authentication failed. Possible reasons:
+                </p>
+                <ul>
+                    <li>Missing Authorization header</li>
+                    <li>Invalid or expired bearer token</li>
+                    <li>Malformed Authorization header</li>
+                </ul>
+
+                <h3>409 Conflict</h3>
+                <div class="status-code status-error">409</div>
+                <p class="description">
+                    The employee already exists in the system. An employee with the provided email address is already registered. Email addresses must be unique.
+                </p>
+
+                <h3>500 Internal Server Error</h3>
+                <div class="status-code status-server">500</div>
+                <p class="description">
+                    An unexpected server error occurred. Please contact support if this error persists.
+                </p>
+            </section>
+
+            <section>
+                <h2>Important Notes</h2>
+
+                <div class="important">
+                    <strong>Email Uniqueness Requirement</strong>
+                    <p>Email addresses must be unique across the system. Attempting to create an employee with an email address that already exists will result in a 409 Conflict response. Verify email uniqueness before submitting requests.</p>
+                </div>
+
+                <div class="note">
+                    <strong>Department Field</strong>
+                    <p>The department field is optional. If not provided during creation, it can be updated later through the employee management interface.</p>
+                </div>
+
+                <div class="note">
+                    <strong>Response Timestamps</strong>
+                    <p>All timestamp values in responses are returned in ISO 8601 format (UTC). The <code>createdAt</code> field indicates when the employee record was created in the system.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Use Cases</h2>
+                <ul>
+                    <li><strong>Automated Onboarding:</strong> Integrate with your HR portal to automatically create employee records upon hire</li>
+                    <li><strong>Bulk Import:</strong> Load multiple employees by calling this endpoint in sequence (respecting rate limits)</li>
+                    <li><strong>Third-party Integration:</strong> Connect with HR tools and ATS systems for seamless data synchronization</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>Employee Onboarding API Documentation &copy; 2024. Last updated January 2024.</p>
+        </footer>
+    </div>
+</body>
+</html>

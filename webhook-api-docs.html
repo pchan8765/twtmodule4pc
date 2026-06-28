@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Webhook API Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #555;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .endpoint {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-right: 12px;
+        }
+
+        .method.post {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .path {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .auth-section {
+            background-color: #fff3e0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f57c00;
+        }
+
+        .auth-section h3 {
+            color: #f57c00;
+            margin-top: 0;
+        }
+
+        .code-block {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 3px solid #999;
+        }
+
+        .parameters {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .param-table th {
+            background-color: #f5f5f5;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+            color: #555;
+        }
+
+        .param-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .param-name {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .param-type {
+            background-color: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-family: 'Courier New', monospace;
+        }
+
+        .required {
+            color: #d32f2f;
+            font-weight: 600;
+        }
+
+        .optional {
+            color: #7cb342;
+            font-weight: 600;
+        }
+
+        .responses {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .response-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .response-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .status-code {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 10px;
+        }
+
+        .status-200 {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .status-400 {
+            background-color: #ffccbc;
+            color: #d84315;
+        }
+
+        .status-401 {
+            background-color: #ffccbc;
+            color: #d84315;
+        }
+
+        .status-422 {
+            background-color: #ffccbc;
+            color: #d84315;
+        }
+
+        .status-500 {
+            background-color: #ffcdd2;
+            color: #c62828;
+        }
+
+        .status-description {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .retry-section {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .retry-section h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #1976d2;
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #999;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Order Webhook API</h1>
+            <p class="subtitle">Real-time order event notifications</p>
+        </header>
+
+        <h2>Endpoint</h2>
+        <div class="endpoint">
+            <span class="method post">POST</span>
+            <span class="path">/webhooks/orders</span>
+            <p style="margin-top: 15px; color: #666;">Webhook endpoint where external systems can listen for order events. This endpoint receives notifications whenever order-related events occur in the system.</p>
+        </div>
+
+        <h2>Authentication</h2>
+        <div class="auth-section">
+            <h3>API Key Authentication</h3>
+            <p>All requests to this endpoint must include an API key in the request headers for authentication.</p>
+            <h3 style="font-size: 1em; margin-top: 15px;">Header</h3>
+            <div class="code-block">X-API-Key: your_api_key_here</div>
+            <p style="margin-top: 15px; color: #666;">Requests without a valid API key will be rejected with a <code>401 Unauthorized</code> response.</p>
+        </div>
+
+        <h2>Request Parameters</h2>
+        <div class="parameters">
+            <p>The webhook request body contains the following parameters in JSON format:</p>
+            <table class="param-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="param-name">order_id</td>
+                        <td><span class="param-type">integer</span></td>
+                        <td><span class="required">Required</span></td>
+                        <td>Unique identifier for the order</td>
+                    </tr>
+                    <tr>
+                        <td class="param-name">order_status</td>
+                        <td><span class="param-type">string</span></td>
+                        <td><span class="required">Required</span></td>
+                        <td>Current status of the order. Must be one of: <code>pending</code>, <code>confirmed</code>, or <code>shipped</code></td>
+                    </tr>
+                    <tr>
+                        <td class="param-name">customer_email</td>
+                        <td><span class="param-type">string</span></td>
+                        <td><span class="required">Required</span></td>
+                        <td>Email address of the customer associated with the order</td>
+                    </tr>
+                    <tr>
+                        <td class="param-name">items</td>
+                        <td><span class="param-type">array</span></td>
+                        <td><span class="required">Required</span></td>
+                        <td>Array of item objects included in the order. Each item object represents a product in the order</td>
+                    </tr>
+                    <tr>
+                        <td class="param-name">notes</td>
+                        <td><span class="param-type">string</span></td>
+                        <td><span class="optional">Optional</span></td>
+                        <td>Additional notes or comments related to the order</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Example Request</h3>
+        <div class="code-block">
+POST /webhooks/orders HTTP/1.1
+Host: api.example.com
+X-API-Key: your_api_key_here
+Content-Type: application/json
+
+{
+  "order_id": 12345,
+  "order_status": "confirmed",
+  "customer_email": "customer@example.com",
+  "items": [
+    {
+      "product_id": 101,
+      "quantity": 2,
+      "price": 29.99
+    }
+  ],
+  "notes": "Customer requested expedited shipping"
+}
+        </div>
+
+        <h2>Responses</h2>
+        <div class="responses">
+            <h3>Success Response</h3>
+            <div class="response-item">
+                <span class="status-code status-200">200 OK</span>
+                <p class="status-description">The webhook was received and processed successfully. The notification has been accepted and will be handled by the system.</p>
+            </div>
+
+            <h3 style="margin-top: 30px;">Error Responses</h3>
+            <div class="response-item">
+                <span class="status-code status-400">400 Bad Request</span>
+                <p class="status-description">The request is malformed or contains invalid data. This typically occurs when:</p>
+                <ul style="margin-top: 10px;">
+                    <li><code>order_id</code> is missing from the request</li>
+                    <li><code>order_id</code> is in an invalid format (not an integer)</li>
+                </ul>
+            </div>
+
+            <div class="response-item">
+                <span class="status-code status-401">401 Unauthorized</span>
+                <p class="status-description">Authentication failed. This occurs when:</p>
+                <ul style="margin-top: 10px;">
+                    <li>The <code>X-API-Key</code> header is missing</li>
+                    <li>The provided API key is invalid or has expired</li>
+                </ul>
+            </div>
+
+            <div class="response-item">
+                <span class="status-code status-422">422 Unprocessable Entity</span>
+                <p class="status-description">The request is syntactically correct but contains semantically invalid data. This occurs when:</p>
+                <ul style="margin-top: 10px;">
+                    <li>The <code>order_status</code> value is not one of the allowed values: <code>pending</code>, <code>confirmed</code>, or <code>shipped</code></li>
+                </ul>
+            </div>
+
+            <div class="response-item">
+                <span class="status-code status-500">500 Internal Server Error</span>
+                <p class="status-description">An unexpected error occurred on the server while processing the webhook. The request may be retried.</p>
+            </div>
+        </div>
+
+        <h2>Retry Logic</h2>
+        <div class="retry-section">
+            <h3>Automatic Retry Policy</h3>
+            <p>When a webhook delivery fails, the system automatically retries the request to ensure reliable delivery:</p>
+            <ul>
+                <li><strong>Retry Attempts:</strong> Failed deliveries are retried up to 3 times</li>
+                <li><strong>Backoff Strategy:</strong> Exponential backoff is applied between retry attempts to prevent overwhelming the receiving system</li>
+                <li><strong>Applicable Errors:</strong> Retries are triggered by network errors, timeouts, and 5xx server errors. Client errors (4xx) are not retried as they indicate issues with the request itself</li>
+            </ul>
+            <div class="note" style="margin-top: 20px;">
+                <strong>Note:</strong> Ensure your webhook endpoint is idempotent (can safely handle duplicate requests) to maintain data integrity across retries.
+            </div>
+        </div>
+
+        <footer>
+            <p>Order Webhook API Documentation | Last Updated: 2026-06-28</p>
+        </footer>
+    </div>
+</body>
+</html>

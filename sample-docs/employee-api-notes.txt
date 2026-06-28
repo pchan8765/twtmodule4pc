@@ -1,0 +1,19 @@
+Need documentation for the new employee onboarding API.
+
+We have a POST endpoint called /employees.
+
+Purpose is to create a new employee record in the HR system.
+
+Users will authenticate using a bearer token.
+
+The request should include first name, last name and email. Department is optional.
+
+A successful request returns status code 201 and the created employee object.
+
+Possible failures:
+- 400 if the request is invalid
+- 401 if authentication fails
+- 409 if the employee already exists
+- 500 for server errors
+
+One important thing: email addresses must be unique.
